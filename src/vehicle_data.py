@@ -6,4 +6,6 @@ class VehicleData:
         self.gear = gear
         self.fuel_level = fuel_level
         self.temperature = temperature
-        self.is_accelerating = True
+        
+        self.is_accelerating = False
+        self.is_braking = False

@@ -5,7 +5,7 @@ class SimulatorDataSource:
     def __init__(self):
         self.vehicle = VehicleData(
             "Honda",
-            1000,
+            800,
             0,
             1,
             50,
@@ -16,10 +16,38 @@ class SimulatorDataSource:
         return self.vehicle
 
     def accelerate(self):
-        if (self.vehicle.rpm > 4500 and self.vehicle.gear < 6):
-            self.vehicle.gear += 1
-            self.vehicle.rpm = 1500
-        elif (self.vehicle.rpm < 7000):
-            self.vehicle.speed += 1
-            self.vehicle.rpm += 150
+
+        if self.vehicle.is_accelerating and self.vehicle.rpm <8000:
+            self.vehicle.speed += 0.5
+            self.vehicle.rpm += 100
+
+        elif self.vehicle.is_braking:
+            self.vehicle.speed = max(0, self.vehicle.speed - 1)
+            self.vehicle.rpm = max(800, self.vehicle.rpm - 150)
+
+        else:
+            if self.vehicle.speed > 0:
+                self.vehicle.speed = max(0, self.vehicle.speed - 0.1)
+                self.vehicle.rpm = max(800, self.vehicle.rpm - 20)
+
+
+    def shift_up(self):
+
+        if self.vehicle.gear < 6:
+
+            if self.vehicle.rpm >= 3000 and self.vehicle.speed >= self.vehicle.gear * 10:
+
+                self.vehicle.gear += 1
+                self.vehicle.rpm = max(1000, self.vehicle.rpm - 1500)
+
+
+    def shift_down(self):
+
+        if self.vehicle.gear > 1:
+
+            new_rpm = self.vehicle.rpm + 1500
+
+            if new_rpm <= 8000:
+                self.vehicle.gear -= 1
+                self.vehicle.rpm = new_rpm
         
