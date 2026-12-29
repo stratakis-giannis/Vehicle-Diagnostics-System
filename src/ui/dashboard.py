@@ -1,10 +1,13 @@
 import tkinter as tk
 
-
 class Dashboard:
 
-    def __init__(self):
+    def __init__(self, simulator):
+        self.simulator = simulator
         self.root = tk.Tk()
+        self.keys_pressed = set()
+        self.root.bind("<KeyPress>", self.key_press)
+        self.root.bind("<KeyRelease>", self.key_release)
 
         self.header_frame = tk.Frame(
             self.root,
@@ -176,8 +179,28 @@ class Dashboard:
         )
         self.temp_value.pack(pady=5)
 
-
+        self.update_values()
         self.root.mainloop()
+
+
+    def update_values(self):
+
+        vehicle = self.simulator.get_vehicle_data()
+
+        self.rpm_value.config(text=str(vehicle.rpm))
+        self.speed_value.config(text=str(vehicle.speed))
+        self.gear_value.config(text=str(vehicle.gear))
+        self.fuel_value.config(text=str(vehicle.fuel_level))
+        self.temp_value.config(text=str(vehicle.temperature))
+
+        self.root.after(100, self.update_values)
+
+    def key_press(self, event):
+        self.keys_pressed.add(event.keysym.lower())
+
+
+    def key_release(self, event):
+        self.keys_pressed.discard(event.keysym.lower())
 
 
 if __name__ == "__main__":
