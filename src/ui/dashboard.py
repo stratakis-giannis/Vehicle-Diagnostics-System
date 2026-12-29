@@ -1,0 +1,184 @@
+import tkinter as tk
+
+
+class Dashboard:
+
+    def __init__(self):
+        self.root = tk.Tk()
+
+        self.header_frame = tk.Frame(
+            self.root,
+            bg="#1E293B",
+            height=80
+        )
+        self.header_frame.pack(fill="x")
+
+        self.title_label = tk.Label(
+            self.header_frame,
+            text="VEHICLE DIAGNOSTICS SYSTEM",
+            font=("Arial", 20, "bold"),
+            bg="#1E293B",
+            fg="white"
+        )
+        self.vehicle_label = tk.Label(
+            self.header_frame,
+            text="Honda | Vehicle Monitoring",
+            font=("Arial", 10),
+            bg="#1E293B",
+            fg="#CBD5E1"
+        )
+        self.vehicle_label.pack()
+        self.title_label.pack(pady=20)
+
+        self.performance_frame = tk.Frame(
+            self.root,
+            bg="#0F172A"
+        )
+        self.performance_frame.pack(fill="both", expand=True)
+        self.performance_frame.columnconfigure(0, weight=1)
+        self.performance_frame.columnconfigure(1, weight=1)
+        self.performance_frame.columnconfigure(2, weight=1)
+
+        self.root.title("Vehicle Diagnostics System")
+        self.root.geometry("1000x700")
+
+        self.rpm_frame = tk.Frame(
+            self.performance_frame,
+            bg="#1E293B",
+            width=430,
+            height=430
+        )
+        self.rpm_frame.grid(row=0, column=0,columnspan=2, sticky="nsew", padx=15, pady=15)
+
+        self.rpm_title = tk.Label(
+            self.rpm_frame,
+            text="ENGINE RPM",
+            font=("Arial", 12, "bold"),
+            bg="#1E293B",
+            fg="#94A3B8"
+        )
+        self.rpm_title.pack(pady=10)
+
+        self.rpm_value = tk.Label(
+            self.rpm_frame,
+            text="2500",
+            font=("Arial", 32, "bold"),
+            bg="#1E293B",
+            fg="#38BDF8"
+        )
+        self.rpm_value.pack(pady=5)
+
+
+        self.speed_frame = tk.Frame(
+            self.performance_frame,
+            bg="#1E293B",
+            width=430,
+            height=230
+        )
+        self.speed_frame.grid(row=0, column=2, sticky="nsew", padx=15, pady=15)
+
+        self.speed_title = tk.Label(
+            self.speed_frame,
+            text="VEHICLE SPEED",
+            font=("Arial", 12, "bold"),
+            bg="#1E293B",
+            fg="#94A3B8"
+        )
+        self.speed_title.pack(pady=10)
+
+        self.speed_value = tk.Label(
+            self.speed_frame,
+            text="80",
+            font=("Arial", 32, "bold"),
+            bg="#1E293B",
+            fg="#38BDF8"
+        )
+        self.speed_value.pack(pady=5)
+
+
+        self.gear_frame = tk.Frame(
+            self.performance_frame,
+            bg="#1E293B",
+            width=430,
+            height=230
+        )
+        self.gear_frame.grid(row=1, column=0, sticky="nsew", padx=15, pady=15)
+        
+        self.gear_title = tk.Label(
+            self.gear_frame,
+            text="GEAR",
+            font=("Arial", 12, "bold"),
+            bg="#1E293B",
+            fg="#94A3B8"
+        )
+        self.gear_title.pack(pady=10)
+        
+        self.gear_value = tk.Label(
+            self.gear_frame,
+            text="4",
+            font=("Arial", 32, "bold"),
+            bg="#1E293B",
+            fg="#38BDF8"
+        )
+        self.gear_value.pack(pady=5)
+
+
+        self.fuel_frame = tk.Frame(
+            self.performance_frame,
+            bg="#1E293B",
+            width=430,
+            height=230
+        )
+        self.fuel_frame.grid(row=1, column=1, sticky="nsew", padx=15, pady=15)
+                
+        self.fuel_title = tk.Label(
+            self.fuel_frame,
+            text="FUEL",
+            font=("Arial", 12, "bold"),
+            bg="#1E293B",
+            fg="#94A3B8"
+        )
+        self.fuel_title.pack(pady=10)
+                
+        self.fuel_value = tk.Label(
+            self.fuel_frame,
+            text="40",
+            font=("Arial", 32, "bold"),
+            bg="#1E293B",
+            fg="#38BDF8"
+        )
+        self.fuel_value.pack(pady=5)
+
+
+        self.temp_frame = tk.Frame(
+            self.performance_frame,
+            bg="#1E293B",
+            width=430,
+            height=230
+        )
+        self.temp_frame.grid(row=1, column=2, sticky="nsew", padx=15, pady=15)
+                
+        self.temp_title = tk.Label(
+            self.temp_frame,
+            text="TEMPERATURE",
+            font=("Arial", 12, "bold"),
+            bg="#1E293B",
+            fg="#94A3B8"
+        )
+        self.temp_title.pack(pady=10)
+                
+        self.temp_value = tk.Label(
+            self.temp_frame,
+            text="90",
+            font=("Arial", 32, "bold"),
+            bg="#1E293B",
+            fg="#38BDF8"
+        )
+        self.temp_value.pack(pady=5)
+
+
+        self.root.mainloop()
+
+
+if __name__ == "__main__":
+    Dashboard()
