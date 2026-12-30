@@ -2,14 +2,14 @@ from vehicle_data import VehicleData
 
 class SimulatorDataSource:
 
-    def __init__(self):
+    def __init__(self, make):
         self.vehicle = VehicleData(
-            "Honda",
-            800,
-            0,
-            1,
-            50,
-            90
+        make,
+        800,
+        0,
+        1,
+        50,
+        90
         )
 
         self.gear_max_speeds = {

@@ -4,7 +4,7 @@ import time
 import ctypes
 
 from simulator import SimulatorDataSource
-from ui.dashboard import Dashboard
+from ui.main_menu import MainMenu
 
 
 def run_terminal(simulator):
@@ -55,16 +55,14 @@ def run_terminal(simulator):
     print("\nSimulator stopped!")
 
 
-def run_dashboard(simulator):
-    Dashboard(simulator)
-
 
 if __name__ == "__main__":
 
-    simulator = SimulatorDataSource()
+    if "--terminal" in sys.argv:
 
-    if "--ui" in sys.argv:
-        run_dashboard(simulator)
+        simulator = SimulatorDataSource("Honda")
+        run_terminal(simulator)
 
     else:
-        run_terminal(simulator)
+
+        MainMenu()

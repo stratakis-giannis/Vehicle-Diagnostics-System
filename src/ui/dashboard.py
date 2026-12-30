@@ -2,9 +2,9 @@ import tkinter as tk
 
 class Dashboard:
 
-    def __init__(self, simulator):
+    def __init__(self, root, simulator):
+        self.root = root
         self.simulator = simulator
-        self.root = tk.Tk()
         self.keys_pressed = set()
         self.root.bind("<KeyPress>", self.key_press)
         self.root.bind("<KeyRelease>", self.key_release)
@@ -25,7 +25,7 @@ class Dashboard:
         )
         self.vehicle_label = tk.Label(
             self.header_frame,
-            text="Honda | Vehicle Monitoring",
+            text=f"{self.simulator.get_vehicle_data().make} | Vehicle Monitoring",
             font=("Arial", 10),
             bg="#1E293B",
             fg="#CBD5E1"
@@ -180,7 +180,6 @@ class Dashboard:
         self.temp_value.pack(pady=5)
 
         self.update_values()
-        self.root.mainloop()
 
 
     def update_values(self):
