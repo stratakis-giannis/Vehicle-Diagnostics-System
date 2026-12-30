@@ -186,9 +186,13 @@ class Dashboard:
     def update_values(self):
 
         vehicle = self.simulator.get_vehicle_data()
+        vehicle.is_accelerating = "w" in self.keys_pressed
+        vehicle.is_braking = "s" in self.keys_pressed
+
+        self.simulator.accelerate()
 
         self.rpm_value.config(text=str(vehicle.rpm))
-        self.speed_value.config(text=str(vehicle.speed))
+        self.speed_value.config(text=f"{vehicle.speed:.1f}")
         self.gear_value.config(text=str(vehicle.gear))
         self.fuel_value.config(text=str(vehicle.fuel_level))
         self.temp_value.config(text=str(vehicle.temperature))
@@ -196,12 +200,20 @@ class Dashboard:
         self.root.after(100, self.update_values)
 
     def key_press(self, event):
-        self.keys_pressed.add(event.keysym.lower())
+
+        key = event.keysym.lower()
+
+        if key not in self.keys_pressed:
+            self.keys_pressed.add(key)
+
+            if key == "e":
+                self.simulator.shift_up()
+
+            elif key == "q":
+                self.simulator.shift_down()
 
 
     def key_release(self, event):
-        self.keys_pressed.discard(event.keysym.lower())
 
-
-if __name__ == "__main__":
-    Dashboard()
+        key = event.keysym.lower()
+        self.keys_pressed.discard(key)
