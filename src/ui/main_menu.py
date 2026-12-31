@@ -1,3 +1,4 @@
+
 import tkinter as tk
 from tkinter import ttk
 
@@ -15,7 +16,21 @@ class MainMenu:
         self.root.geometry("1000x700")
         self.root.configure(bg="#0F172A")
 
-        # Header
+        self.show_main_menu()
+
+        self.root.mainloop()
+
+    # Remove current screen
+    def clear_screen(self):
+
+        for widget in self.root.winfo_children():
+            widget.destroy()
+
+    # Main Menu
+    def show_main_menu(self):
+
+        self.clear_screen()
+
         self.header = tk.Frame(
             self.root,
             bg="#1E293B",
@@ -41,7 +56,6 @@ class MainMenu:
         )
         self.subtitle_label.pack()
 
-        # Main Content
         self.vehicle_label = tk.Label(
             self.root,
             text="SELECT YOUR VEHICLE",
@@ -70,7 +84,6 @@ class MainMenu:
         self.vehicle_selection.set("Honda")
         self.vehicle_selection.pack(pady=10)
 
-        # Start Button
         self.start_button = tk.Button(
             self.root,
             text="START MONITORING",
@@ -85,7 +98,6 @@ class MainMenu:
         )
         self.start_button.pack(pady=35)
 
-        # Bottom Menu
         self.bottom_frame = tk.Frame(
             self.root,
             bg="#0F172A"
@@ -95,7 +107,7 @@ class MainMenu:
         self.settings_button = tk.Button(
             self.bottom_frame,
             text="SETTINGS",
-            command=self.open_settings,
+            command=self.show_settings,
             font=("Arial", 10, "bold"),
             bg="#1E293B",
             fg="white",
@@ -109,7 +121,7 @@ class MainMenu:
         self.about_button = tk.Button(
             self.bottom_frame,
             text="ABOUT",
-            command=self.open_about,
+            command=self.show_about,
             font=("Arial", 10, "bold"),
             bg="#1E293B",
             fg="white",
@@ -120,55 +132,61 @@ class MainMenu:
         )
         self.about_button.pack(side="left", padx=10)
 
-        self.root.mainloop()
+    # Settings Screen
+    def show_settings(self):
 
-    def open_settings(self):
-
-        settings_window = tk.Toplevel(self.root)
-
-        settings_window.title("Settings")
-        settings_window.geometry("400x300")
-        settings_window.configure(bg="#0F172A")
+        self.clear_screen()
 
         title = tk.Label(
-            settings_window,
+            self.root,
             text="SETTINGS",
             font=("Arial", 18, "bold"),
             bg="#1E293B",
             fg="white",
-            pady=15
+            pady=20
         )
         title.pack(fill="x")
 
         message = tk.Label(
-            settings_window,
+            self.root,
             text="Application settings will be available here.",
             font=("Arial", 10),
             bg="#0F172A",
             fg="#CBD5E1"
         )
-        message.pack(pady=50)
+        message.pack(pady=100)
 
-    def open_about(self):
+        back_button = tk.Button(
+            self.root,
+            text="BACK TO MAIN MENU",
+            command=self.show_main_menu,
+            font=("Arial", 10, "bold"),
+            bg="#1E293B",
+            fg="white",
+            activebackground="#334155",
+            activeforeground="white",
+            width=22,
+            relief="flat"
+        )
+        back_button.pack(pady=20)
 
-        about_window = tk.Toplevel(self.root)
+    # About Screen
+    def show_about(self):
 
-        about_window.title("About")
-        about_window.geometry("450x350")
-        about_window.configure(bg="#0F172A")
+        self.clear_screen()
 
         title = tk.Label(
-            about_window,
+            self.root,
             text="ABOUT",
             font=("Arial", 18, "bold"),
             bg="#1E293B",
             fg="white",
-            pady=15
+            pady=20
         )
         title.pack(fill="x")
 
         description = tk.Label(
-            about_window,
+            self.root,
             text=(
                 "VEHICLE DIAGNOSTICS SYSTEM\n\n"
                 "A vehicle monitoring and diagnostics project.\n\n"
@@ -184,19 +202,36 @@ class MainMenu:
             fg="#CBD5E1",
             justify="center"
         )
-        description.pack(pady=35)
+        description.pack(pady=60)
 
+        back_button = tk.Button(
+            self.root,
+            text="BACK TO MAIN MENU",
+            command=self.show_main_menu,
+            font=("Arial", 10, "bold"),
+            bg="#1E293B",
+            fg="white",
+            activebackground="#334155",
+            activeforeground="white",
+            width=22,
+            relief="flat"
+        )
+        back_button.pack(pady=20)
 
+    # Start Dashboard
     def start_monitoring(self):
 
         selected_make = self.vehicle_selection.get()
 
         simulator = SimulatorDataSource(selected_make)
 
-        for widget in self.root.winfo_children():
-            widget.destroy()
+        self.clear_screen()
 
-        Dashboard(self.root, simulator)
+        Dashboard(
+            self.root,
+            simulator,
+            self.show_main_menu
+        )
 
 
 if __name__ == "__main__":

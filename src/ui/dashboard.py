@@ -2,15 +2,23 @@ import tkinter as tk
 
 class Dashboard:
 
-    def __init__(self, root, simulator):
+    def __init__(self, root, simulator, on_back):
         self.root = root
         self.simulator = simulator
         self.keys_pressed = set()
         self.root.bind("<KeyPress>", self.key_press)
         self.root.bind("<KeyRelease>", self.key_release)
+        self.on_back = on_back
+        self.after_id = None
+
+        self.frame = tk.Frame(
+            self.root,
+            bg="#0F172A"
+        )
+        self.frame.pack(fill="both", expand=True)
 
         self.header_frame = tk.Frame(
-            self.root,
+            self.frame,
             bg="#1E293B",
             height=80
         )
@@ -33,8 +41,22 @@ class Dashboard:
         self.vehicle_label.pack()
         self.title_label.pack(pady=20)
 
+        self.back_button = tk.Button(
+        self.header_frame,
+        text="BACK TO MENU",
+        font=("Arial", 9, "bold"),
+        bg="#334155",
+        fg="white",
+        activebackground="#475569",
+        activeforeground="white",
+        relief="flat",
+        command=self.back_to_menu
+        )
+
+        self.back_button.pack(side="left", padx=15, pady=10)
+
         self.performance_frame = tk.Frame(
-            self.root,
+            self.frame,
             bg="#0F172A"
         )
         self.performance_frame.pack(fill="both", expand=True)
@@ -196,7 +218,7 @@ class Dashboard:
         self.fuel_value.config(text=str(vehicle.fuel_level))
         self.temp_value.config(text=str(vehicle.temperature))
 
-        self.root.after(100, self.update_values)
+        self.after_id = self.root.after(100, self.update_values)
 
     def key_press(self, event):
 
@@ -216,3 +238,16 @@ class Dashboard:
 
         key = event.keysym.lower()
         self.keys_pressed.discard(key)
+
+    def back_to_menu(self):
+
+        if self.after_id is not None:
+            self.root.after_cancel(self.after_id)
+            self.after_id = None
+
+        self.root.unbind("<KeyPress>")
+        self.root.unbind("<KeyRelease>")
+
+        self.frame.destroy()
+
+        self.on_back()
